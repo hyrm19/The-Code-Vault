@@ -23,4 +23,14 @@ def main(page: ft.Page):
         )
     )
 
+    page.add(
+        ft.FloatingActionButton(
+            icon=ft.Icons.ADD_TASK,
+            bgcolor="#66FCF1",
+            foreground_color="#0B0C10",
+            tooltip="Git Commit - Create a new history node!",
+            on_click=add_custom_commit,
+        )
+    )
+
 ft.run(main)
