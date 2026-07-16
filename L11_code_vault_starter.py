@@ -29,44 +29,61 @@ def main(page: ft.Page):
         border=ft.Border.all(1, "#A1E3E3")
     )
 
-    staged_list = ft.Column(
-        controls=[
-            ft.Row(
-                controls=[
-                    ft.Row([
-                            ft.Icon(icon=ft.Icons.FOLDER_OUTLINED, color="#14EFEF", size=20),
-                            ft.Text("Staged Changes", size=15, weight="bold", color="white"),
+    staged_list = ft.Container(
+        content=ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[
+                        ft.Row([
+                                ft.Icon(icon=ft.Icons.FOLDER_OUTLINED, color="#14EFEF", size=20),
+                                ft.Text("Staged Changes", size=15, weight="bold", color="white"),
+                            ], spacing=8),
+                        ft.Container(
+                            content=ft.Text("git status", size=10, color="#14EFEF", weight="bold"),
+                            padding=ft.Padding.all(10),
+                            border=ft.Border.all(1, "#A1E3E3"),
+                            border_radius=12,
+                        )
+                    ],
+                    # alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                ),
+                ft.Divider(height=10, color="#192020", expand=True),
+
+                ft.Container(
+                    content=ft.Row([
+                        ft.Row([
+                            ft.Icon(icon=ft.Icons.FILE_COPY, color="#14EFEF", size=15),
+                            ft.Text("01. Code Vault.md", size=13, weight="bold", color="white"),
                         ], spacing=8),
-                    ft.Container(
-                        content=ft.Text("git status", size=10, color="#14EFEF", weight="bold"),
-                        padding=ft.Padding.all(10),
-                        border=ft.Border.all(1, "#A1E3E3"),
-                        border_radius=10,
-                    )
-                ],
-                # alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-            ),
-            ft.Divider(height=10, color="#323535", expand=True),
+                        ft.IconButton(
+                            icon=ft.Icons.REMOVE_CIRCLE_OUTLINE,
+                            icon_color="red",
+                            icon_size=15,
+                        )
+                    ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                    bgcolor="#2C3232",
+                    padding=ft.Padding.all(20),
+                    border_radius=6,
+                    width=200,
+                    height=50,
+                ),
+
+                ft.Container(
+                    content=ft.Row([
+                        ft.Row([
+                            ft.Icon(icon=ft.Icons.FILE_COPY,  color="#14EFEF", size=15),
+                            ft.Text("secure_auth.py", size=13, weight="bold", color="white"),
+                        ])
+                    ])
+                )
             
-            ft.Container(
-                content=ft.Row([
-                    ft.Row([
-                        ft.Icon(icon=ft.Icons.FILE_COPY, color="#14EFEF", size=15),
-                        ft.Text("01. Code Vault.md", size=13, weight="bold", color="white"),
-                    ], spacing=8),
-                    ft.IconButton(
-                        icon=ft.Icons.REMOVE_CIRCLE_OUTLINE,
-                        icon_color="red",
-                        icon_size=15,
-                    )
-                ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
-                bgcolor="#2A2C2C",
-                padding=ft.Padding.all(20),
-                border_radius=6,
-                width=300,
-            )
-           
-        ], 
+            ], 
+        ),
+        bgcolor="#2630302C",
+        padding=12,
+        border_radius=10,
+        border=ft.Border.all(1, "#14EFEF"),
+        width=350
     )
 
     # page.add(
