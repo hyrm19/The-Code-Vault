@@ -24,9 +24,9 @@ def main(page: ft.Page):
         gradient=ft.LinearGradient(
             begin=ft.Alignment.CENTER_LEFT, 
             end=ft.Alignment.CENTER_RIGHT,
-            colors=["#2A2C2C", "#14EFEF"],
+            colors=["#12191B", "#388282"],
         ),
-        border=ft.Border.all(1, "#A1E3E3")
+        border=ft.Border.all(1, "#14EFEF")
     )
 
     staged_list = ft.Container(
@@ -39,22 +39,22 @@ def main(page: ft.Page):
                                 ft.Text("Staged Changes", size=15, weight="bold", color="white"),
                             ], spacing=8),
                         ft.Container(
-                            content=ft.Text("git status", size=10, color="#14EFEF", weight="bold"),
-                            padding=ft.Padding.all(10),
-                            border=ft.Border.all(1, "#A1E3E3"),
-                            border_radius=12,
+                            content=ft.Text("git status", size=11, color="#1D1F1F", weight="bold"),
+                            padding=ft.Padding(12, 4, 12, 4),
+                            border=ft.Border.all(1, "#32CCDE"),
+                            border_radius=15,
+                            bgcolor="#14EFEF",
                         )
-                    ],
-                    # alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+                    ], spacing=60,
                 ),
-                ft.Divider(height=10, color="#192020", expand=True),
+                ft.Divider(height=15, color="#192020", expand=True),
 
                 ft.Container(
                     content=ft.Row([
                         ft.Row([
                             ft.Icon(icon=ft.Icons.FILE_COPY, color="#14EFEF", size=15),
                             ft.Text("01. Code Vault.md", size=13, weight="bold", color="white"),
-                        ], spacing=8),
+                        ], spacing=10),
                         ft.IconButton(
                             icon=ft.Icons.REMOVE_CIRCLE_OUTLINE,
                             icon_color="red",
@@ -62,20 +62,28 @@ def main(page: ft.Page):
                         )
                     ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
                     bgcolor="#2C3232",
-                    padding=ft.Padding.all(20),
-                    border_radius=6,
-                    width=200,
-                    height=50,
+                    padding=ft.Padding(15, 10, 15, 10),
+                    border_radius=8,
+                    border=ft.Border.all(1, "#232D38")
                 ),
 
                 ft.Container(
                     content=ft.Row([
                         ft.Row([
-                            ft.Icon(icon=ft.Icons.FILE_COPY,  color="#14EFEF", size=15),
+                            ft.Icon(icon=ft.Icons.FILE_COPY, color="#14EFEF", size=15),
                             ft.Text("secure_auth.py", size=13, weight="bold", color="white"),
-                        ])
-                    ])
-                )
+                        ], spacing=10),
+                        ft.IconButton(
+                            icon=ft.Icons.REMOVE_CIRCLE_OUTLINE,
+                            icon_color="red",
+                            icon_size=15,
+                        )
+                    ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                    bgcolor="#2C3232",
+                    padding=ft.Padding(15, 10, 15, 10),
+                    border_radius=8,
+                    border=ft.Border.all(1, "#232D38")
+                ),
             
             ], 
         ),
@@ -83,40 +91,153 @@ def main(page: ft.Page):
         padding=12,
         border_radius=10,
         border=ft.Border.all(1, "#14EFEF"),
-        width=350
+        width=320
     )
 
-    # page.add(
-    #     ft.Text("🛡️ Code Vault: Git Timeline", size=24, weight="bold", color="white"),
-    #     ft.Text("A visual simulator of our repository history.", color="#8D8D8D"),
-    #     ft.Divider(height=20, color="#1F2833"),
-    #     ft.Column(
-    #         controls=[
-    #             ft.Text("✨ Commit #1: Initial Commit (Hello World setup)", size=16, color="#66FCF1"),
-    #             ft.Text("Files: main.py, assets/logo.png", size=12, color="#8D8D8D"),
-                
-    #             ft.Divider(height=10, color="transparent"),
-                
-    #             ft.Text("🎨 Commit #2: Enhanced Layout & ID Card", size=16, color="#66FCF1"),
-    #             ft.Text("Files: main.py, style.css", size=12, color="#8D8D8D"),
-    #         ],
-    #         spacing=15,
-    #     )
-    # )
 
-    # page.add(
-    #     ft.FloatingActionButton(
-    #         icon=ft.Icons.ADD_TASK,
-    #         bgcolor="#66FCF1",
-    #         foreground_color="#0B0C10",
-    #         tooltip="Git Commit - Create a new history node!",
-    #         on_click=add_custom_commit,
-    #     )
-    # )
+    sandbox = ft.Container(
+        content=ft.Column(
+            controls=[
+                ft.Row([
+                    ft.Icon(icon=ft.Icons.COMPUTER, color="#14EFEF", size=15),
+                    ft.Text("Sandbox Code Refactoring", size=14, weight="bold", color="white")
+                ], spacing=8),
+
+                ft.Text("Simulate editing files in your editor. Click to 'save & stage' them below:", size=12, color="#989E9E"),
+                
+                ft.Row(
+                    controls=[
+                        ft.Container(
+                            content=ft.Text("Edit layout.py", size=11, color="#32CCDE", weight="bold"),
+                            padding=ft.Padding(12, 4, 12, 4),
+                            border=ft.Border.all(1, "#32CCDE"),
+                            border_radius=15,
+                            bgcolor="#282E2ED3"
+                        ),
+                        ft.Container(
+                            content=ft.Text("Edit auth.py", size=11, color="#32CCDE", weight="bold"),
+                            padding=ft.Padding(12, 4, 12, 4),
+                            border=ft.Border.all(1, "#32CCDE"),
+                            border_radius=15,
+                            bgcolor="#282E2ED3"
+                        ),
+                    ],
+                    spacing=10,
+                )
+            ],
+            spacing=12,
+        ),
+        bgcolor="#2F343441",
+        padding=18,
+        border_radius=12,
+        border=ft.Border.all(1, "#2A3847"),
+        width=320
+    )
+
+    
+
+    def create_commit_card(id, time, title, files):
+        return ft.Container(
+            content=ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[
+                            ft.Row([
+                                ft.Icon(icon=ft.Icons.ALT_ROUTE, color="#14EFEF", size=16),
+                                ft.Text(id, color="#14EFEF", weight="bold", size=13),
+                            ], spacing=6),
+                            ft.Text(time, color="#6C7A89", size=11),
+                        ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN
+                    ),
+
+                    ft.Row(
+                        controls=[
+                            ft.Text(title, color="white", weight="bold", size=13),
+                        ],
+                    ),
+
+                    ft.Row(
+                        controls=[
+                            ft.Icon(icon=ft.Icons.INSERT_DRIVE_FILE_OUTLINED, color="#6C7A89", size=14),
+                            ft.Text(files, color="#6C7A89", size=11, italic=True),
+                        ],
+                        spacing=5,
+                    ),
+
+                    ft.Row(
+                        controls=[
+                            ft.CircleAvatar(
+                                content=ft.Text("P", color="#164042", size=10, weight="bold"),
+                                bgcolor="#14EFEF",
+                                radius=10,
+                            ),
+                            ft.Text("by peem_coder", color="#6C7A89", size=11),
+                        ],
+                        spacing=6,
+                    )
+                ],
+                spacing=8,
+            ),
+            bgcolor="#1B222A",
+            padding=15,
+            border_radius=10,
+            border=ft.Border.all(1, "#2A3847")
+        )
+    
+    repository_history = ft.Column(
+        controls=[
+            ft.Row(
+                controls=[
+                    ft.Icon(icon=ft.Icons.ACCESS_TIME, color="#D4A373", size=20),
+                    ft.Text("Local Repository History", size=16, weight=ft.FontWeight.BOLD, color="white"),
+                ],
+                spacing=8
+            ),
+            create_commit_card(
+                id="commit-a7b29",
+                time="10:15 AM",
+                title="🎨 Design: Revamp room controller layout with slider highlights",
+                files="main.py, style.css"
+            ),
+            create_commit_card(
+                id="commit-e4d81",
+                time="Yesterday",
+                title="⚡Logic: Integrate mathematical pass/fail averaging to grade calculator",
+                files="calculator.py"
+            ),
+            create_commit_card(
+                id="commit-f1c90",
+                time="2 days ago",
+                title="✨Init: Setup course directory and first welcoming window page layout",
+                files="main.py, README.md"
+            ),
+        ],
+        spacing=15,
+        expand=True
+    )
+
+    page.floating_action_button = ft.FloatingActionButton(
+        content=ft.Icon(icon=ft.Icons.ADD, color="#0B0C10", size=24),
+        bgcolor="#14EFEF",
+        tooltip="Git Commit",
+    )
+    page.floating_action_button_location = ft.FloatingActionButtonLocation.MINI_START_FLOAT
+
+    left_side = ft.Column(
+        controls=[staged_list, sandbox],
+        spacing=20
+    )
+
+    main_content = ft.Row(
+        controls=[left_side, repository_history],
+        vertical_alignment=ft.CrossAxisAlignment.START,
+        spacing=25
+    )
+
 
     page.add(
         header,
-        staged_list,
+        main_content,
     )
 
 ft.run(main)
